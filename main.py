@@ -1,20 +1,22 @@
-from agents import Agent, Runner
-from models.groq import get_groq_model
+import asyncio
+from dotenv import load_dotenv
+from agents import Runner
+from agent_nodes.orchestrator import create_orchestrator
 
-# Get Groq-backed model
-groq_model = get_groq_model("llama-3.1-8b-instant")
 
-# Orchestrator Agent
-orchestrator = Agent(
-    name="Decision Orchestrator",
-    instructions=(
-        "You are a decision-making orchestrator agent. "
-        "Confirm you are running on a Groq-hosted LLM and explain your role."
-    ),
-    model=groq_model
-)
+load_dotenv()
+
+
+async def main():
+    orchestrator = create_orchestrator()
+
+    message = "Should our startup migrate from a monolith to microservices?"
+
+    result = await Runner.run(orchestrator, message)
+
+    print("\n=== FINAL DECISION ===")
+    print(result.final_output)
+
 
 if __name__ == "__main__":
-    result = Runner.run_sync(orchestrator, "Hello")
-    print("\n=== AGENT OUTPUT ===")
-    print(result.final_output)
+    asyncio.run(main())

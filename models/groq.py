@@ -22,7 +22,7 @@ def get_groq_model(model_name: str) -> OpenAIChatCompletionsModel:
 
     client = AsyncOpenAI(
         base_url="https://api.groq.com/openai/v1",
-        api_key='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'
+        api_key=""
     )
 
     return OpenAIChatCompletionsModel(
